@@ -15,14 +15,13 @@ const ManagementDashboard = () => {
               <img 
                 src={TT} 
                 alt="Tunisie Telecom Logo" 
-                style={{ width: '70px', height: '70px',position:"relative",left:"20%",top:"13%" ,objectFit: 'contain', marginRight: '8px' }} 
+                style={{ width: '90px', height: '90px',position:"relative",left:"70%",top:"13%" ,objectFit: 'contain', marginRight: '8px' }} 
               />
-              <h3>Tunisie Telecom</h3>
+              {/* <h3>Tunisie Telecom</h3> */}
         </Link>
         <div className='ManagementDashboard-1-1'>
-            <Link style={{display:"flex",gap:"8%"}}> <SquareUser size={29} style={{color:"white"}}/><h4>User</h4></Link>
-            <Link to='reclamation' style={{display:"flex",gap:"8%"}}> <FileText size={29} style={{color:"white"}}/><h4>Reclamation</h4></Link>
-            <Link></Link>
+            <Link  className='sss' to='user' onClick={()=>handleMenuSelect('user')} style={{textDecoration:"none",display:"flex",gap:"8%",borderBottom:selecteMenu === 'user'?"3px solid white":""}}> <SquareUser size={29} style={{color:"white"}}/><h4>User</h4></Link>
+            <Link className='sss' to='reclamation' onClick={()=>handleMenuSelect('reclamation')} style={{textDecoration:"none",display:"flex",gap:"8%",borderBottom:selecteMenu === 'reclamation'?"3px solid white":""}}> <FileText size={29} style={{color:"white"}}/><h4>Reclamation</h4></Link>
         </div>
       </div>
       <div className='ManagementDashboard-2'>

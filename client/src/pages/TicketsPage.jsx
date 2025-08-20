@@ -1,5 +1,5 @@
 import React, { useState,useEffect, use } from 'react'
-import {FileText,Plus,Ticket,TypeOutline,MessageSquare,CalendarCheck,Tags , CheckCircle, XCircle, Clock as ClockIcon} from 'lucide-react'
+import {FileText,Plus,Ticket,TypeOutline,MessageSquare,CalendarCheck,Tags , CheckCircle, Wrench, Clock as ClockIcon} from 'lucide-react'
 import { motion } from "framer-motion";
 import NewComplaintForm from './NewComplaintForm';
 import axios from 'axios';
@@ -13,8 +13,8 @@ const TicketsPage = () => {
         return (<CheckCircle  size={22} color="#19c84bff" />);
       case 'En-cours':
         return <ClockIcon size={22} color="orange" />;
-      case 'Rejetée':
-        return <XCircle size={22} color="red" />;
+      case 'En-cour-de-résolue':
+        return <Wrench size={22} color="red" />;
       default:
         return <ClockIcon size={22} color="gray" />;
     }
@@ -42,7 +42,7 @@ const TicketsPage = () => {
         return 'status-accepted';
       case 'En-cours':
         return 'status-pending';
-      case 'Rejetée':
+      case 'En-cour-de-résolue':
         return 'status-canceled';
       default:
         return 'status-pending';

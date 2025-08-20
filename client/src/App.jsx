@@ -10,6 +10,7 @@ import DashboardHome from './pages/MangmenetHome'
 import './App.css'
 import TicketsPage from './pages/TicketsPage'
 import ReclamationPage from './pages/ReclamationPage'
+import UserBord from './pages/UserBord'
 
 // Protected Route Component
 const ProtectedRoute = ({ children, allowedRoles = [] }) => {
@@ -43,6 +44,7 @@ function App() {
         <Route path='/dashboard' element={<DashboardPage/>}>
           <Route index element={<Navigate to="home" replace />} />
           <Route path="home" element={<DashboardHome />} />
+          <Route path='user' element={<UserBord/>}/>
           <Route path='reclamation' element={<ReclamationPage/>}/>
         </Route>
 

@@ -1754,8 +1754,8 @@ input::placeholder {
 }
 
 .status-canceled {
-  background: #f8d7da;
-  color: #721c24;
+  background: #fff3cd;
+  color: #856404;
 }
 .Ticket-details {
   display: grid;
@@ -2378,10 +2378,38 @@ input::placeholder {
   gap: 5%;
   justify-content: center;
   position: relative;
-  left: 10%;
+  left: 20%;
+}
+.sss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1%;
+}
+
+.sss::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 6%; /* you can use px (like 3px) for a cleaner underline */
+  background-color: white;
+  content: '';
+  transition: width 0.5s ease; /* ✅ animation */
+}
+
+.sss:hover::after {
+  width: 100%;
+}
+
+.sss h4{
+  color: white;
+  position: relative;
+  top: 8px;
 }
 .ManagementDashboard-2{
-  width: 100%;  
+  width: 100%; 
 }
 
 .MangmenetHome {
@@ -2414,6 +2442,7 @@ input::placeholder {
   align-items: center;
   justify-content: space-between;
   position: relative;
+  background-color: #0284c7;
   top: 3%;
 }
 .HeadReclamationPage-1{
@@ -2422,7 +2451,9 @@ input::placeholder {
   margin-left: 5%;
   margin-bottom: 3%;
   margin-top: 3%;
+  /* background-color: #0284c7; */
   display: flex;
+  justify-content: space-between;
   gap:5%;
   align-items: center;
 }
@@ -2493,9 +2524,8 @@ input::placeholder {
 }
 .ReclamationPageTicket-details {
   display: grid;
-
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
+  gap: 4%;
   /* margin-bottom: 15px; */
   padding: 2%;
   /* background-color: #0284c7; */
@@ -2530,6 +2560,8 @@ input::placeholder {
   padding: 0.2%;
   color: #667EEA;
 }
+
+
 /* Modal styles for ReclamationPage */
 .modal-overlay {
   position: fixed;
@@ -2680,4 +2712,135 @@ input::placeholder {
 .modal-content {
   scrollbar-width: thin;
   scrollbar-color: #667eea rgba(255, 255, 255, 0.05);
+}
+
+
+/* ...................UserMangment ...............*/
+.UserMangment{
+  width: 100%;
+  height: 97%;
+  position: relative;
+  /* top: -22px; */
+}
+.HeaderMangment{
+  width: 90%;
+  border-radius: 8px;
+  margin-left: 5%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  /* background-color: #0284c7; */
+  top: 3%;
+}
+.div-tab {
+  width: 90%;
+  /* Remove fixed height for auto-sizing */
+  /* height: 80%; */
+  background: linear-gradient(135deg, rgba(30,41,59,0.85) 0%, rgba(51,65,85,0.85) 100%);
+  backdrop-filter: blur(4px);  margin-left: 5%;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  /* margin-bottom: 4%; */
+  margin-top: 2%;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-y: scroll;
+  padding-top: 1%;
+  min-height: 340px;
+}
+.div-tab::-webkit-scrollbar {
+  width: 8px;
+}
+
+.div-tab::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.div-tab::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3); /* Light transparent thumb */
+  border-radius: 10px;
+}
+
+.div-tab {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+table {
+  color: #101014;
+  width: 98%;
+  /* Remove fixed height for auto-sizing */
+  /* height: 100%; */
+  background-color: transparent;
+  border-collapse: separate;
+  border-spacing: 0;
+  /* border-radius: 20px; */
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  /* margin: 0 auto; */
+  font-size: 1rem;
+}
+th {
+  padding: 12px 8px;
+  
+  color: #fff;
+  background-color: #000000;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+  
+}
+td {
+  border: 0;
+  padding: 14px 8px;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+tr {
+  color: white;
+  transition: all 0.3s;
+  width: 100%;
+  padding: 14px 8px;
+}
+tr:hover {
+  background: #eaf2ff;
+  color: #000000;
+}
+ th:first-child {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+th:last-child {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+.roleselecte{
+  padding: 7px 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.recherche{
+  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 65%;
+  background: linear-gradient(to bottom, #ffffff2b, #ffffff2b); /* dark gradient */
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);  box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+  -webkit-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+  -moz-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+  margin-left: 20%;
+}
+.recherche input{
+  height: 85%;
+  border: 0;
+  color: white;
+  outline: 0;
+  background-color: transparent; 
+  width: 80%;
 }

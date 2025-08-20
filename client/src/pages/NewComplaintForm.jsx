@@ -258,14 +258,14 @@ const handleSubmit = async (e) => {
             <h3 className="section-title">Priorité</h3>
             <div className="priority-selection">
               {[
-                { value: 'low', label: 'Faible', color: '#10b981', description: 'Problème mineur' },
-                { value: 'medium', label: 'Moyenne', color: '#f59e0b', description: 'Problème standard' },
-                { value: 'high', label: 'Élevée', color: '#ef4444', description: 'Problème urgent' }
+                { value: 'Low', label: 'Faible', color: '#10b981', description: 'Problème mineur' },
+                { value: 'Medium', label: 'Moyenne', color: '#f59e0b', description: 'Problème standard' },
+                { value: 'High', label: 'Élevée', color: '#ef4444', description: 'Problème urgent' }
               ].map((priority) => (
                 <motion.div
                   key={priority.value}
                   className={`priority-option ${formData.priority === priority.value ? 'selected' : ''}`}
-                  onClick={() => setFormData(prev => ({ ...prev, priority: priority.value }))}
+                  onClick={() => setFormData(prev => ({ ...prev, priority: priority.description }))}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -278,7 +278,7 @@ const handleSubmit = async (e) => {
                     <p>{priority.description}</p>
                   </div>
                   <div className="priority-radio">
-                    <div className={`radio-circle ${formData.priority === priority.value ? 'checked' : ''}`}></div>
+                    <div className={`radio-circle ${formData.priority === priority.description ? 'checked' : ''}`}></div>
                   </div>
                 </motion.div>
               ))}
