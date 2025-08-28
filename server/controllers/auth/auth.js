@@ -37,7 +37,8 @@ export const singUp = async(req,res)=>{
             id: newuser._id,
             email: newuser.email,
             phone: newuser.phone,
-            role: newuser.role, // ✅ Fix here
+            fullName : newuser.fullName,
+            role: newuser.role,
             token: GenerateToken(newuser._id),
         });
         
@@ -164,6 +165,106 @@ export const Subscribe = async(req,res)=>{
 
 
 }
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    
+    return res.status(200).json({
+      success: true,
+      data: {
+        user: {
+          id: user._id,
+          fullName: user.fullName,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          createdAt: user.createdAt
+        }
+      }
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const { fullName, email, phone, currentPassword, newPassword } = req.body;
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({ message: "User not authenticated" });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // Update basic info
+    if (fullName) {
+      user.fullName = fullName;
+    }
+    
+    if (email && email !== user.email) {
+      const emailExists = await User.findOne({ email });
+      if (emailExists) {
+        return res.status(400).json({ message: "Cette adresse e-mail est déjà utilisée" });
+      }
+      if (!validator.isEmail(email)) {
+        return res.status(400).json({ message: "Wrong E-mail" });
+      }
+      user.email = email;
+    }
+    
+    if (phone && phone !== user.phone) {
+      const phoneExists = await User.findOne({ phone });
+      if (phoneExists) {
+        return res.status(400).json({ message: "Ce numéro de téléphone est déjà utilisé" });
+      }
+      user.phone = phone;
+    }
+
+    // Update password if provided
+    if (currentPassword && newPassword) {
+      const isMatch = await bcrypt.compare(currentPassword, user.password);
+      if (!isMatch) {
+        return res.status(400).json({ message: "Mot de passe actuel incorrect" });
+      }
+      
+      if (!validator.isLength(newPassword, { min: 5 })) {
+        return res.status(400).json({ message: "Wrong Password (min 5 characters)" });
+      }
+      
+      user.password = await bcrypt.hash(newPassword, 10);
+    }
+
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Profil mis à jour avec succès",
+      data: {
+        user: {
+          id: user._id,
+          fullName: user.fullName,
+          email: user.email,
+          phone: user.phone,
+          role: user.role
+        }
+      }
+    });
+
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};
 
 const GenerateToken =(id)=>{
     return jwt.sign({id},process.env.JWT_secret,{expiresIn:"15d"})

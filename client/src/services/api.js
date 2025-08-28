@@ -50,6 +50,9 @@ export const authAPI = {
   // Get current user
   getCurrentUser: () => api.get('/auth/me'),
   
+  // Update user profile
+  updateProfile: (profileData) => api.put('/auth/updateProfile', profileData),
+  
   // Refresh token
   refreshToken: () => api.post('/auth/refresh'),
   

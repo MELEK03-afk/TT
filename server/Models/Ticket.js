@@ -10,7 +10,7 @@ const réclamationSchema = new mongoose.Schema({
   category:{type:String, required: true},
   type: {type: String,enum: ['Technique', 'Administrative'],required: true,},
   description: { type: String, required: true },
-  status: {type: String,enum: [ 'En-cours','En-cour-de-résolue', 'Résolue'],default: 'En-cours',},
+  status: {type: String,enum: [ 'En-cours','En-cour-de-resolue', 'Resolue'],default: 'En-cours',},
   attachmentUrl: { type: String },
   resolutionNote: { type: String },
   createdAt: { type: Date, default: Date.now },

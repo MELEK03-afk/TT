@@ -12,9 +12,11 @@ import {
   Star,
   Award,
   Zap,
-  Globe
+  Globe,
+  Mail,
+  Instagram
 } from 'lucide-react';
-
+import tt from '../images/tt.png'
 const HomePage = () => {
   localStorage.setItem('selecteMenu', 'Dashbord');
 
@@ -99,15 +101,12 @@ const HomePage = () => {
             techniques et administratives en toute simplicité.
           </p>
           
-          <div className="hero-buttons">
-            <Link to="/register" className="btn btn-primary btn-lg">
-              Commencer Maintenant
-              <ArrowRight size={20} />
-            </Link>
-            <Link to="/login" className="btn btn-outline btn-lg">
-              Se Connecter
-            </Link>
-          </div>
+                     <div className="hero-buttons">
+             <Link to="/register" className="btn btn-primary btn-lg">
+               Commencer Maintenant
+               <ArrowRight size={20} />
+             </Link>
+           </div>
 
           <div className="hero-stats">
             <div className="stat-item">
@@ -222,28 +221,36 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="cta-section">
-        <div className="container">
-          <div className="cta-content">
-            <h2 className="cta-title">Prêt à Commencer ?</h2>
-            <p className="cta-subtitle">
-              Rejoignez des milliers de clients satisfaits et gérez vos réclamations en toute simplicité
-            </p>
-            <div className="cta-buttons">
-              <Link to="/register" className="btn btn-primary btn-lg">
-                Créer un Compte
-                <Zap size={20} />
-              </Link>
-              <Link to="/login" className="btn btn-outline btn-lg">
-                Se Connecter
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
+             
+
+       {/* Footer */}
+       <footer className="footer">
+         <div className="container">
+           <div className="footer-content">
+             <div className="footer-section">
+               <h3 className="footer-brand"> Tunisie Telecom</h3>
+               <div className="footer-divider"></div>
+               <p className="footer-copyright">© 2025 Tunisie Telecom. All rights reserved.</p>
+             </div>
+             <img src={tt} width={'248px'} height={'198px'} alt="" />
+             <div className="footer-section">
+               <h4 className="footer-title">Get in Touch</h4>
+               <div className="footer-contact">
+                 <div className="contact-item">
+                   <Mail size={16} />
+                   <span>support@tunisietelecom.tn</span>
+                 </div>
+                 <div className="contact-item">
+                   <Instagram size={16} />
+                   <a href='https://www.instagram.com/tunisietelecom/'>tunisietelecom</a>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </footer>
+     </div>
+   );
+ };
 
 export default HomePage;

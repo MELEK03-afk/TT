@@ -36,7 +36,32 @@ const UserBord = () => {
   };
 
   // Function to update a user
-
+  const updateUser = async(id) => {
+    try {
+        if (role == '') {
+          return toast.error('select new role or close')
+        }
+      // TODO: Replace hardcoded API URL with environment variable for production
+      const res = await axios.put(`http://localhost:5000/api/Admin/Update-User/${id}` ,{
+        role
+      },{
+        headers: {
+          'Authorization': `Bearer ${user.token}`
+          }
+      });
+      if(res.status === 200) {
+        toast.success('User Updated');
+        setEditMode(null)
+        setRole('')
+        getUser();
+      }
+    } catch (error) {
+      console.error(error);
+      if (error.response?.status !== 200) {
+        toast.error(error.response?.data?.message || 'Server error occurred');
+      }
+    }
+  };
 
   // Function to delete a user
   const deleteUser = async (id) => {
@@ -95,7 +120,7 @@ const UserBord = () => {
           >
             <option value="">Role</option>
             <option value="Admin">Admin</option>
-            <option value="Owner">Owner</option>
+            <option value="Technician">Technician</option>
           </select>
         </td>
         
@@ -134,10 +159,10 @@ const UserBord = () => {
       <div className="HeaderMangment">
           <div style={{display:"flex",height:"100%",justifyContent:"center",alignItems:"center",gap:"9%",width:"30%"}}>
             <UserRound  color='#1D4ED8' strokeWidth={'1px'} size={57}/>
-            <h1 style={{color:"white"}}>User</h1>
+            <h1 style={{color:"white"}}>Utilisateurs</h1>
           </div>
           <div className='recherche'>
-            <input onChange={(e) =>setSearchTerm(e.target.value)} type="text" placeholder='Search with E-mail' />
+            <input onChange={(e) =>setSearchTerm(e.target.value)} type="text" placeholder='recherche par e-mail' />
             <Search style={{cursor:"pointer",color:"black"}}/>
           </div>
       </div>
@@ -148,11 +173,11 @@ const UserBord = () => {
           <table border={0}>
             <thead>
               <tr>
-                <th>fullName</th>
+                <th>nom</th>
                 <th>Email</th>
                 <th>Role</th>
-                <th>Phone Number</th>
-                <th>Actions</th>
+                <th>téléphone</th>
+                <th>Actes</th>
               </tr>
             </thead>
             <tbody>

@@ -16,6 +16,8 @@ import {
   Globe
 } from 'lucide-react';
 const MangmenetHome = () => {
+  localStorage.setItem('selecteMenu', 'Dashbord');
+
   return (
       <section className="MangmenetHome">
         <div className="hero-content">
@@ -25,27 +27,27 @@ const MangmenetHome = () => {
           </div>
           
           <h1 className="hero-title">
-            Gestion des Réclamations
+            Tableau de Bord Administration
             <span className="gradient-text"> Tunisie Telecom</span>
           </h1>
           
           <p className="hero-subtitle" style={{color:"white"}}>
-            Plateforme moderne et intuitive pour soumettre, suivre et résoudre vos réclamations 
-            techniques et administratives en toute simplicité.
+            Espace de gestion pour superviser les réclamations, suivre les performances,
+            et optimiser la résolution des tickets à l'échelle de l'organisation.
           </p>
 
           <div className="hero-stats">
             <div className="stat-item">
               <span className="stat-number">50,000+</span>
-              <span className="stat-label">Réclamations Traitées</span>
+              <span className="stat-label">Réclamations Ouvertes</span>
             </div>
             <div className="stat-item">
               <span className="stat-number">99.2%</span>
-              <span className="stat-label">Satisfaction Client</span>
+              <span className="stat-label">Taux de Résolution</span>
             </div>
             <div className="stat-item">
               <span className="stat-number">2.5h</span>
-              <span className="stat-label">Temps Moyen de Résolution</span>
+              <span className="stat-label">Délai Moyen de Résolution</span>
             </div>
           </div>
         </div>
@@ -53,15 +55,15 @@ const MangmenetHome = () => {
         <div className="hero-visual">
           <div className="floating-card card-1">
             <MessageCircle size={24} />
-            <span>Nouvelle Réclamation</span>
+            <span>Nouvelles</span>
           </div>
           <div className="floating-card card-2">
             <Clock size={24} />
-            <span>En Cours</span>
+            <span>En traitement</span>
           </div>
           <div className="floating-card card-3">
             <CheckCircle size={24} />
-            <span>Résolu</span>
+            <span>Résolues</span>
           </div>
         </div>
       </section>  )

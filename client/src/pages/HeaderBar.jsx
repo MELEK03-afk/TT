@@ -21,7 +21,7 @@ const HeaderBar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="header">
+    <header className="header" >
       <div className="header-container">
         <Link to="/" className="logo">
           <img src={tt} alt="" />
@@ -32,13 +32,9 @@ const HeaderBar = () => {
           <ul className="nav-links">
             {user && (
               <>
+                
                 <li>
-                  <Link to="/dashboard" className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}>
-                    <BarChart3 size={16} /> Tableau de bord
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/tickets" className={`nav-link ${isActive('/tickets') ? 'active' : ''}`}>
+                  <Link to="/tickets" onClick={()=>setIsDropdownOpen(false)} className={`nav-link ${isActive('/tickets') ? 'active' : ''}`}>
                     <FileText size={16} /> Mes Tickets
                   </Link>
                 </li>
@@ -73,10 +69,9 @@ const HeaderBar = () => {
                   </div>
                 </div>
 
-                <Link to="/profile" className="dropdown-item"><User size={16} /> Mon Profil</Link>
-                <Link to="/notifications" className="dropdown-item"><Bell size={16} /> Notifications</Link>
+                <Link to="/profile" onClick={()=>setIsDropdownOpen(false)} className="dropdown-item"><User size={16} /> Mon Profil</Link>
                 {user?.role === 'Admin' && (
-                  <Link to="/dashboard" className="dropdown-item"><ShieldUser  size={16} /> Administration</Link>
+                  <Link to="/dashboard" onClick={()=>setIsDropdownOpen(false)} className="dropdown-item"><ShieldUser  size={16} /> Administration</Link>
                 )}
                 <button onClick={handleLogout} className="dropdown-item"><LogOut size={16} /> Déconnexion</button>
               </div>
