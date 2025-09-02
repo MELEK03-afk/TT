@@ -334,18 +334,18 @@ a:hover {
 
 .user-dropdown {
   position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: var(--space-2);
-  background: white;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--gray-200);
+  background: rgb(255, 255, 255);
   min-width: 200px;
   z-index: 12000;
   opacity: 0;
+  right: 0;
   visibility: hidden;
+  top: 100%;
   transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  margin-top: var(--space-2);
   transition: all var(--transition-normal);
 }
 
@@ -1506,7 +1506,7 @@ a:hover {
   min-height: 100vh;
   position: absolute;
   top: 0;
-  z-index: 2200;
+  z-index: 18200;
   background-color: #0b0f1a;
   display: flex;
   align-items: center;

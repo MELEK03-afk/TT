@@ -1,50 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { authAPI, apiUtils } from '../services/api.js';
-
+import toast,{Toaster}  from 'react-hot-toast'
+import axios from 'axios';
 const ProfilePage = () => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const user=JSON.parse(localStorage.getItem('user'))
+  const [loading, setLoading] = useState(false);
+  const [rong, setRong] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
   const [showPasswordForm, setShowPasswordForm] = useState(false);
-  
-  // Form states
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: ''
-  });
-  
-  const [passwordData, setPasswordData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: ''
-  });
-  
+  const[fullName,setFullName]=useState(user.fullName)
+  const[email,setEmail]=useState(user.email)
+  const[phone,setphone]=useState(user.phone)
+  const[currentPassword,setPassword]=useState('')
+  const[newpassword,setNewPassword]=useState('')
+  const[ConfPassword,setConfPassword]=useState('')
+
   const [errors, setErrors] = useState({});
 
-  useEffect(() => {
-    loadUserData();
-  }, []);
 
-  const loadUserData = async () => {
-    try {
-      const storedUser = JSON.parse(localStorage.getItem('user'));
-      if (storedUser) {
-        setUser(storedUser);
-        setFormData({
-          fullName: storedUser.fullName || '',
-          email: storedUser.email || '',
-          phone: storedUser.phone || ''
-        });
-      }
-    } catch (error) {
-      console.error('Error loading user data:', error);
-      setMessage({ type: 'error', text: 'Erreur lors du chargement des données utilisateur' });
-    } finally {
-      setLoading(false);
-    }
-  };
+
+
 
   const validateForm = () => {
     const newErrors = {};
@@ -104,83 +80,55 @@ const ProfilePage = () => {
     }
   };
 
-  const handlePasswordChange = (e) => {
-    const { name, value } = e.target;
-    setPasswordData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
-  };
+ 
 
   const handleProfileUpdate = async (e) => {
-    e.preventDefault();
-    
-    if (!validateForm()) return;
-    
-    setUpdating(true);
-    setMessage({ type: '', text: '' });
+    console.log(fullName);
     
     try {
-      const response = await authAPI.updateProfile(formData);
-      const result = apiUtils.formatResponse(response);
-      
-      if (result.success) {
-        setMessage({ type: 'success', text: 'Profil mis à jour avec succès!' });
-        
-        // Update local storage with new user data
-        const updatedUser = { ...user, ...result.data.user };
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        setUser(updatedUser);
-      } else {
-        setMessage({ type: 'error', text: result.message || 'Erreur lors de la mise à jour' });
+      const res= await axios.put('http://localhost:5000/api/updateProfile', {
+        email,
+        phone,
+        fullName
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${user.token}`, // 🔑 send JWT
+        },
+      })
+      if (res.status === 200) {
+        const updatedUser = res.data.data.user;
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+        toast.success("Profile updated successfuly")
+        window.location.reload()
       }
     } catch (error) {
-      const errorInfo = apiUtils.handleError(error);
-      setMessage({ type: 'error', text: errorInfo.message });
-    } finally {
-      setUpdating(false);
+      console.log(error);
+      
     }
   };
 
   const handlePasswordUpdate = async (e) => {
-    e.preventDefault();
-    
-    if (!validatePasswordForm()) return;
-    
-    setUpdating(true);
-    setMessage({ type: '', text: '' });
-    
+    if (newpassword != ConfPassword) {
+      setRong(true)
+      return toast.error('is Not matched')
+    }
     try {
-      const response = await authAPI.updateProfile({
-        currentPassword: passwordData.currentPassword,
-        newPassword: passwordData.newPassword
-      });
-      const result = apiUtils.formatResponse(response);
-      
-      if (result.success) {
-        setMessage({ type: 'success', text: 'Mot de passe mis à jour avec succès!' });
-        setPasswordData({
-          currentPassword: '',
-          newPassword: '',
-          confirmPassword: ''
-        });
-        setShowPasswordForm(false);
-      } else {
-        setMessage({ type: 'error', text: result.message || 'Erreur lors de la mise à jour du mot de passe' });
+      const res= await axios.put('http://localhost:5000/api/updatePassword', {
+        currentPassword,
+        newpassword
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${user.token}`, // 🔑 send JWT
+        },
+      })
+      if (res.status === 200) {
+        toast.success("Profile updated successfuly")
+        window.location.reload()
       }
     } catch (error) {
-      const errorInfo = apiUtils.handleError(error);
-      setMessage({ type: 'error', text: errorInfo.message });
-    } finally {
-      setUpdating(false);
+      console.log(error);
     }
   };
 
@@ -205,6 +153,7 @@ const ProfilePage = () => {
 
   return (
     <div className="profile-page">
+      <Toaster/>
       <div className="container">
         {/* Header */}
         <div className="profile-header">
@@ -232,13 +181,13 @@ const ProfilePage = () => {
 
         <div className="profile-content">
           {/* Profile Information Form */}
+          
           <div className="profile-section">
             <div className="section-header">
               <h2>Informations Personnelles</h2>
               <p>Mettez à jour vos informations de base</p>
             </div>
             
-            <form onSubmit={handleProfileUpdate} className="profile-form">
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="fullName">Nom Complet</label>
@@ -246,8 +195,8 @@ const ProfilePage = () => {
                     type="text"
                     id="fullName"
                     name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
+                    value={fullName}
+                    onChange={(e)=>setFullName(e.target.value)}
                     className={errors.fullName ? 'error' : ''}
                     placeholder="Votre nom complet"
                   />
@@ -260,8 +209,8 @@ const ProfilePage = () => {
                     type="email"
                     id="email"
                     name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
+                    value={email}
+                    onChange={(e)=>setEmail(e.target.value)}
                     className={errors.email ? 'error' : ''}
                     placeholder="votre.email@exemple.com"
                   />
@@ -275,8 +224,8 @@ const ProfilePage = () => {
                   type="tel"
                   id="phone"
                   name="phone"
-                  value={formData.phone}
-                  onChange={handleInputChange}
+                  value={phone}
+                    onChange={(e)=>setphone(e.target.value)}
                   className={errors.phone ? 'error' : ''}
                   placeholder="+216 XX XXX XXX"
                 />
@@ -287,6 +236,7 @@ const ProfilePage = () => {
                 <button 
                   type="submit" 
                   className="btn btn-primary"
+                  onClick={handleProfileUpdate}
                   disabled={updating}
                 >
                   {updating ? (
@@ -299,12 +249,11 @@ const ProfilePage = () => {
                   )}
                 </button>
               </div>
-            </form>
           </div>
 
           {/* Password Change Section */}
           <div className="profile-section">
-            <div className="section-header">
+              <div className="section-header">
               <h2>Sécurité</h2>
               <p>Changez votre mot de passe</p>
             </div>
@@ -320,15 +269,14 @@ const ProfilePage = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handlePasswordUpdate} className="password-form">
+              <div  className="password-form">
                 <div className="form-group">
                   <label htmlFor="currentPassword">Mot de passe actuel</label>
                   <input
                     type="password"
                     id="currentPassword"
                     name="currentPassword"
-                    value={passwordData.currentPassword}
-                    onChange={handlePasswordChange}
+                    onChange={(e)=> setPassword(e.target.value)}
                     className={errors.currentPassword ? 'error' : ''}
                     placeholder="Entrez votre mot de passe actuel"
                   />
@@ -342,8 +290,8 @@ const ProfilePage = () => {
                       type="password"
                       id="newPassword"
                       name="newPassword"
-                      value={passwordData.newPassword}
-                      onChange={handlePasswordChange}
+                      style={{border:rong === true?"3px solid red":""}}
+                      onChange={(e)=> setNewPassword(e.target.value)}
                       className={errors.newPassword ? 'error' : ''}
                       placeholder="Nouveau mot de passe"
                     />
@@ -354,10 +302,10 @@ const ProfilePage = () => {
                     <label htmlFor="confirmPassword">Confirmer le mot de passe</label>
                     <input
                       type="password"
+                      style={{border:rong === true?"3px solid red":""}}
                       id="confirmPassword"
                       name="confirmPassword"
-                      value={passwordData.confirmPassword}
-                      onChange={handlePasswordChange}
+                      onChange={(e)=> setConfPassword(e.target.value)}
                       className={errors.confirmPassword ? 'error' : ''}
                       placeholder="Confirmez le nouveau mot de passe"
                     />
@@ -371,11 +319,6 @@ const ProfilePage = () => {
                     className="btn btn-secondary"
                     onClick={() => {
                       setShowPasswordForm(false);
-                      setPasswordData({
-                        currentPassword: '',
-                        newPassword: '',
-                        confirmPassword: ''
-                      });
                       setErrors({});
                     }}
                     disabled={updating}
@@ -386,6 +329,7 @@ const ProfilePage = () => {
                     type="submit" 
                     className="btn btn-primary"
                     disabled={updating}
+                    onClick={handlePasswordUpdate}
                   >
                     {updating ? (
                       <>
@@ -397,7 +341,7 @@ const ProfilePage = () => {
                     )}
                   </button>
                 </div>
-              </form>
+              </div>
             )}
           </div>
 

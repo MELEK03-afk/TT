@@ -2,7 +2,7 @@ import React, { useState, useEffect, use } from 'react'
 import { FileText, Mail, Search, Ticket, TypeOutline, MessageSquare, CalendarCheck, Tags, Check, Eye, OctagonAlert, Wrench, Phone, XCircle, Clock as ClockIcon, Inbox } from 'lucide-react'
 import axios from 'axios';
 import { color, motion } from "framer-motion";
-import toast, { Toaster } from "react-hot-toast";
+import toast, { Toaster } from 'react-hot-toast';
 import { ScaleLoader } from "react-spinners"; // Import ScaleLoader
 
 const ReclamationPage = () => {
@@ -83,6 +83,7 @@ const ReclamationPage = () => {
 
   return (
     <div className='ReclamationPage'>
+      <Toaster />
       <div className='HeadTReclamationPage'>
         <div className='HeadReclamationPage-1'>
           <div style={{ display: "flex", height: "100%", justifyContent: "center", alignItems: "center", gap: "9%", width: "30%" }}>

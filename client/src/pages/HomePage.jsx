@@ -168,24 +168,7 @@ const HomePage = () => {
       </section>
 
       {/* Statistics Section */}
-      <section className="statistics">
-        <div className="container">
-          <div className="stats-grid">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="stat-card slide-in-left" style={{ animationDelay: `${index * 0.2}s` }}>
-                  <div className="stat-icon primary">
-                    <Icon size={24} />
-                  </div>
-                  <div className="stat-value">{stat.number}</div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+
 
       {/* Testimonials Section */}
       <section className="testimonials">

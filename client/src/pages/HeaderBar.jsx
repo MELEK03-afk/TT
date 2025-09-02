@@ -63,16 +63,23 @@ const HeaderBar = () => {
                     <div className="user-email">{user?.email}</div>
                     <div className="user-role">
                       {user?.role === 'Admin' && 'Administrateur'}
-                      {user?.role === 'technician' && 'Technicien'}
+                      {user?.role === 'Technician' && 'Technicien'}
                       {user?.role === 'client' && 'Client'}
                     </div>
                   </div>
                 </div>
 
                 <Link to="/profile" onClick={()=>setIsDropdownOpen(false)} className="dropdown-item"><User size={16} /> Mon Profil</Link>
-                {user?.role === 'Admin' && (
-                  <Link to="/dashboard" onClick={()=>setIsDropdownOpen(false)} className="dropdown-item"><ShieldUser  size={16} /> Administration</Link>
+                {(user?.role === 'Admin' || user?.role === 'Technician') && (
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setIsDropdownOpen(false)}
+                    className="dropdown-item"
+                  >
+                    <ShieldUser size={16} /> Administration
+                  </Link>
                 )}
+
                 <button onClick={handleLogout} className="dropdown-item"><LogOut size={16} /> Déconnexion</button>
               </div>
             </div>

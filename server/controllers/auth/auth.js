@@ -3,6 +3,7 @@ import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 import validator from 'validator'
 import Ticket from "../../Models/Ticket.js"
+import { use } from "react"
 
 
 
@@ -192,9 +193,12 @@ export const getCurrentUser = async (req, res) => {
   }
 };
 
-export const updateProfile = async (req, res) => {
+export const updatePassword = async (req, res) => {
+  const { currentPassword, newpassword } = req.body;
+  console.log(newpassword);
+  console.log(currentPassword);
+  
   try {
-    const { fullName, email, phone, currentPassword, newPassword } = req.body;
     const userId = req.user?.id;
 
     if (!userId) {
@@ -206,6 +210,44 @@ export const updateProfile = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+    if (currentPassword && newpassword) {
+      // ✅ Compare currentPassword with the stored hashed password
+      const isMatch = await bcrypt.compare(currentPassword, user.password);
+      if (!isMatch) {
+        return res.status(400).json({ message: "Mot de passe actuel incorrect" });
+      }
+
+      if (!validator.isLength(newpassword, { min: 5 })) {
+        return res.status(400).json({ message: "Wrong Password (min 5 characters)" });
+      }
+
+      // ✅ Hash and save the new password
+      user.password = await bcrypt.hash(newpassword, 10);
+    }
+
+    await user.save();
+
+    return res.status(200).json({ message: "Mot de passe mis à jour avec succès"});
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const { fullName, email, phone } = req.body;
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({ message: "User not authenticated" });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
     // Update basic info
     if (fullName) {
       user.fullName = fullName;
@@ -230,19 +272,7 @@ export const updateProfile = async (req, res) => {
       user.phone = phone;
     }
 
-    // Update password if provided
-    if (currentPassword && newPassword) {
-      const isMatch = await bcrypt.compare(currentPassword, user.password);
-      if (!isMatch) {
-        return res.status(400).json({ message: "Mot de passe actuel incorrect" });
-      }
-      
-      if (!validator.isLength(newPassword, { min: 5 })) {
-        return res.status(400).json({ message: "Wrong Password (min 5 characters)" });
-      }
-      
-      user.password = await bcrypt.hash(newPassword, 10);
-    }
+
 
     await user.save();
 
@@ -255,7 +285,8 @@ export const updateProfile = async (req, res) => {
           fullName: user.fullName,
           email: user.email,
           phone: user.phone,
-          role: user.role
+          role: user.role,
+          token:GenerateToken(user._id)
         }
       }
     });
